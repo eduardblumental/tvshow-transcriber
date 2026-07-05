@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>TV Show Transcriber</h1>
+    <p class="subtitle">Paste a YouTube link, choose the languages, and get a dual-language script as a PDF.</p>
+
+    <form hx-post="/jobs" hx-target="#form-error" hx-swap="innerHTML" method="post" action="/jobs">
+        <label for="youtube_url">YouTube URL</label>
+        <input
+            type="url"
+            id="youtube_url"
+            name="youtube_url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            required
+        >
+
+        <div class="lang-row">
+            <div class="field">
+                <label for="source_language">Source language</label>
+                <select id="source_language" name="source_language">
+                    {% for lang in languages %}
+                    <option value="{{ lang.code }}">{{ lang.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="target_language">Target language</label>
+                <select id="target_language" name="target_language">
+                    {% for lang in languages %}
+                    <option value="{{ lang.code }}" {% if lang.code == "en" %}selected{% endif %}>{{ lang.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div id="form-error" class="form-error"></div>
+
+        <button type="submit">Transcribe &amp; Translate</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% if job.status not in ["done", "failed"] %}
+<div id="job-status" class="status-box status-progress" hx-get="/jobs/{{ job.id }}/status" hx-trigger="load, every 2s" hx-swap="outerHTML">
+    <div class="spinner"></div>
+    <p class="status-label">{{ job.status | title }}</p>
+    <p class="status-message">{{ job.progress_message or "Working..." }}</p>
+</div>
+{% elif job.status == "done" %}
+<div id="job-status" class="status-box status-done">
+    <p class="status-label">Done</p>
+    {% if job.video_title %}<p class="status-message">{{ job.video_title }}</p>{% endif %}
+    <a class="button" href="/jobs/{{ job.id }}/download">Download PDF</a>
+</div>
+{% else %}
+<div id="job-status" class="status-box status-failed">
+    <p class="status-label">Failed</p>
+    <p class="status-message">{{ job.error_message or "Something went wrong." }}</p>
+</div>
+{% endif %}
