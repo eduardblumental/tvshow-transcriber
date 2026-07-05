@@ -45,3 +45,18 @@ def download_audio(youtube_url: str, dest_dir: Path) -> tuple[Path, str]:
         raise RuntimeError("yt-dlp did not produce the expected audio file")
 
     return audio_path, title
+
+
+def get_duration_seconds(youtube_url: str) -> tuple[float, str]:
+    ydl_opts = {
+        "noplaylist": True,
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+    }
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        info = ydl.extract_info(youtube_url, download=False)
+
+    duration = float((info or {}).get("duration") or 0)
+    title = (info or {}).get("title") or "Untitled"
+    return duration, title

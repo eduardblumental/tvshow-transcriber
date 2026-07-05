@@ -1,0 +1,11 @@
+<div id="form-error" class="form-error" hx-swap-oob="true"></div>
+<div id="action-area" hx-swap-oob="true">
+    <div class="estimate-box">
+        <p class="estimate-line">Estimated time: {{ time_text }}</p>
+        <p class="estimate-line">Estimated cost: {{ cost_text }}</p>
+        <div class="estimate-actions">
+            <button type="button" class="button" hx-post="/jobs" hx-target="#action-area" hx-swap="innerHTML">Confirm &amp; Start</button>
+            <button type="button" class="button secondary" hx-get="/jobs/action-button" hx-target="#action-area" hx-swap="innerHTML">Cancel</button>
+        </div>
+    </div>
+</div>

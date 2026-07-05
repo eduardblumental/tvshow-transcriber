@@ -57,24 +57,3 @@ def is_valid_language(code: str) -> bool:
 
 def is_rtl_language(code: str) -> bool:
     return code in RTL_LANGUAGE_CODES
-
-
-@dataclass(frozen=True)
-class FontSizeOption:
-    code: str
-    name: str
-    description: str
-
-
-FONT_SIZES: list[FontSizeOption] = [
-    FontSizeOption("small", "Small", "Best for printing"),
-    FontSizeOption("medium", "Medium", "Reading on a tablet"),
-    FontSizeOption("large", "Large", "Reading on a phone"),
-]
-
-DEFAULT_FONT_SIZE = "small"
-_FONT_SIZE_CODES = {opt.code for opt in FONT_SIZES}
-
-
-def is_valid_font_size(code: str) -> bool:
-    return code in _FONT_SIZE_CODES

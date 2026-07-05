@@ -28,7 +28,6 @@ def run_job(job_id: str) -> None:
         youtube_url = job.youtube_url
         source_language = job.source_language
         target_language = job.target_language
-        font_size = job.font_size
 
     client = OpenAI(api_key=settings.openai_api_key)
 
@@ -88,18 +87,21 @@ def run_job(job_id: str) -> None:
             on_progress=on_translate_progress,
         )
 
-        _update(job_id, status="rendering", progress_message="Rendering PDF", progress_percent=92)
-        pdf_path = job_dir / "output.pdf"
-        pdf_service.render_pdf(
-            video_title, source_language, target_language, font_size, lines, translations, pdf_path
-        )
+        _update(job_id, status="rendering", progress_message="Rendering PDFs", progress_percent=92)
+        pdf_paths: dict[str, str] = {}
+        for size in ("small", "medium", "large"):
+            pdf_path = job_dir / f"output_{size}.pdf"
+            pdf_service.render_pdf(video_title, source_language, target_language, size, lines, translations, pdf_path)
+            pdf_paths[size] = str(pdf_path.relative_to(settings.storage_dir))
 
         _update(
             job_id,
             status="done",
             progress_message=None,
             progress_percent=100,
-            pdf_path=str(pdf_path.relative_to(settings.storage_dir)),
+            pdf_small_path=pdf_paths["small"],
+            pdf_medium_path=pdf_paths["medium"],
+            pdf_large_path=pdf_paths["large"],
         )
     except Exception as exc:
         _update(job_id, status="failed", error_message=str(exc), progress_message=None)

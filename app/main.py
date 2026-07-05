@@ -25,5 +25,5 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="TV Show Transcriber", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-app.include_router(pages.router)
 app.include_router(jobs.router)
+app.include_router(pages.router)

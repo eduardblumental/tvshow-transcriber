@@ -5,7 +5,7 @@
     <h1>TV Show Transcriber</h1>
     <p class="subtitle">Paste a YouTube link, choose the languages, and get a dual-language script as a PDF.</p>
 
-    <form hx-post="/jobs" hx-target="#form-error" hx-swap="innerHTML" method="post" action="/jobs">
+    <form method="post" action="/jobs">
         <label for="youtube_url">YouTube URL</label>
         <input
             type="url"
@@ -34,22 +34,11 @@
             </div>
         </div>
 
-        <div class="field">
-            <label>PDF font size</label>
-            <div class="font-size-options">
-                {% for opt in font_sizes %}
-                <label class="font-size-option">
-                    <input type="radio" name="font_size" value="{{ opt.code }}" {% if opt.code == "small" %}checked{% endif %}>
-                    <span class="option-name">{{ opt.name }}</span>
-                    <span class="option-desc">{{ opt.description }}</span>
-                </label>
-                {% endfor %}
-            </div>
-        </div>
-
         <div id="form-error" class="form-error"></div>
 
-        <button type="submit">Transcribe &amp; Translate</button>
+        <div id="action-area">
+            {% include "partials/job_action_button.html" %}
+        </div>
     </form>
 </div>
 {% endblock %}

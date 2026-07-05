@@ -59,7 +59,8 @@ def render_pdf(
     ]
 
     sizes = _FONT_SIZE_PRESETS.get(font_size, _FONT_SIZE_PRESETS["small"])
-    is_rtl = is_rtl_language(source_language)
+    source_dir = "rtl" if is_rtl_language(source_language) else "ltr"
+    target_dir = "rtl" if is_rtl_language(target_language) else "ltr"
 
     template = _env.get_template("pdf/script.html")
     html_str = template.render(
@@ -70,9 +71,10 @@ def render_pdf(
         target_font=font_family_for_language(target_language),
         pairs=pairs,
         sizes=sizes,
-        direction="rtl" if is_rtl else "ltr",
-        text_align="right" if is_rtl else "left",
-        page_number_box="bottom-left" if is_rtl else "bottom-right",
+        source_dir=source_dir,
+        target_dir=target_dir,
+        source_align="right" if source_dir == "rtl" else "left",
+        target_align="right" if target_dir == "rtl" else "left",
     )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

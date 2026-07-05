@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_session
 from app.models import Job
-from app.schemas import FONT_SIZES, LANGUAGES
+from app.schemas import LANGUAGES
 from app.services.progress import estimate_remaining_seconds, format_eta
 from app.templating import templates
 
@@ -13,7 +13,7 @@ router = APIRouter()
 
 @router.get("/", response_class=HTMLResponse)
 def index(request: Request):
-    return templates.TemplateResponse(request, "index.html", {"languages": LANGUAGES, "font_sizes": FONT_SIZES})
+    return templates.TemplateResponse(request, "index.html", {"languages": LANGUAGES})
 
 
 @router.get("/jobs/{job_id}", response_class=HTMLResponse)

@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html dir="{{ direction }}">
+<html>
 <head>
 <meta charset="utf-8">
 <style>
     @page {
         size: A4;
-        margin: 2.2cm 2cm;
+        margin: 1.3cm 1.6cm 1.1cm 1.6cm;
         @top-center {
             content: "{{ title }}";
             font-size: {{ sizes.running }};
             color: #666;
         }
-        @{{ page_number_box }} {
+        @bottom-right {
             content: counter(page) " / " counter(pages);
             font-size: {{ sizes.running }};
             color: #666;
@@ -22,46 +22,72 @@
         font-family: "Noto Sans", sans-serif;
         font-size: {{ sizes.body }};
         color: #1a1a1a;
-        direction: {{ direction }};
     }
 
     .header {
-        margin-bottom: 1.2cm;
-        text-align: {{ text_align }};
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1.5pt solid #1a1a1a;
+        padding-bottom: 0.2cm;
+        margin-bottom: 0.5cm;
     }
 
     .header h1 {
         font-size: {{ sizes.title }};
-        margin: 0 0 0.2cm 0;
+        font-weight: 700;
+        margin: 0;
     }
 
     .header .meta {
         font-size: {{ sizes.meta }};
-        color: #555;
+        font-weight: 700;
+        color: #7a1f1f;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
     }
 
     .pair {
-        margin-bottom: 0.5cm;
+        display: flex;
+        gap: 0.35cm;
+        margin-bottom: 0.3cm;
         page-break-inside: avoid;
-        text-align: {{ text_align }};
     }
 
     .timestamp {
+        flex: 0 0 1.5cm;
         font-size: {{ sizes.timestamp }};
-        color: #888;
-        margin-bottom: 0.1cm;
+        color: #999;
+        padding-top: 0.05cm;
+    }
+
+    .content {
+        flex: 1;
+        min-width: 0;
     }
 
     .source-text {
         font-family: "{{ source_font }}", sans-serif;
         font-size: {{ sizes.body }};
-        margin: 0 0 0.15cm 0;
+        font-weight: 700;
+        direction: {{ source_dir }};
+        text-align: {{ source_align }};
+        margin: 0 0 0.1cm 0;
+    }
+
+    .translated-box {
+        background: #eef0f8;
+        border-radius: 5px;
+        padding: 0.18cm 0.35cm;
     }
 
     .translated-text {
         font-family: "{{ target_font }}", sans-serif;
         font-size: {{ sizes.body }};
         color: #333;
+        direction: {{ target_dir }};
+        text-align: {{ target_align }};
         margin: 0;
     }
 </style>
@@ -75,8 +101,12 @@
     {% for pair in pairs %}
     <div class="pair">
         <div class="timestamp">{{ pair.timestamp }}</div>
-        <p class="source-text">{{ pair.source_text }}</p>
-        <p class="translated-text">{{ pair.translated_text }}</p>
+        <div class="content">
+            <p class="source-text" dir="{{ source_dir }}">{{ pair.source_text }}</p>
+            <div class="translated-box">
+                <p class="translated-text" dir="{{ target_dir }}">{{ pair.translated_text }}</p>
+            </div>
+        </div>
     </div>
     {% endfor %}
 </body>
