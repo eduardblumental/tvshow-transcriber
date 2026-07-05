@@ -177,12 +177,6 @@ button:hover,
     word-break: break-word;
 }
 
-.status-eta {
-    color: var(--muted);
-    font-size: 0.8rem;
-    margin: 0 0 0.8rem 0;
-}
-
 .status-done .status-label {
     color: var(--ok);
 }

@@ -1,10 +1,12 @@
 {% if job.status not in ["done", "failed"] %}
-<div id="job-status" class="status-box status-progress" hx-get="/jobs/{{ job.id }}/status" hx-trigger="load, every 2s" hx-swap="outerHTML">
+<div id="job-status" class="status-box status-progress">
     <div class="spinner"></div>
-    <p class="status-label">{{ job.status | title }}</p>
-    <p class="status-message">{{ job.progress_message or "Working..." }}</p>
-    <p class="status-eta">{{ eta_text or "Estimating time left..." }}</p>
+    <div id="job-status-text">
+        <p class="status-label">{{ job.status | title }}</p>
+        <p class="status-message">{{ job.progress_message or "Working..." }}</p>
+    </div>
 </div>
+<div id="job-status-poller" hx-get="/jobs/{{ job.id }}/status" hx-trigger="load, every 2s" hx-swap="none"></div>
 {% elif job.status == "done" %}
 <div id="job-status" class="status-box status-done">
     <p class="status-label">Done</p>
@@ -15,9 +17,11 @@
         <a class="button" href="/jobs/{{ job.id }}/download/large">Download (Large)</a>
     </div>
 </div>
+<div id="job-status-poller"></div>
 {% else %}
 <div id="job-status" class="status-box status-failed">
     <p class="status-label">Failed</p>
     <p class="status-message">{{ job.error_message or "Something went wrong." }}</p>
 </div>
+<div id="job-status-poller"></div>
 {% endif %}

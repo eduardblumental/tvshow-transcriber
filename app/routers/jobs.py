@@ -11,7 +11,6 @@ from app.models import Job
 from app.schemas import is_valid_language
 from app.services import estimate as estimate_service
 from app.services import pipeline, youtube
-from app.services.progress import estimate_remaining_seconds, format_eta
 from app.templating import templates
 
 router = APIRouter()
@@ -129,8 +128,7 @@ def job_status(request: Request, job_id: str, session: Session = Depends(get_ses
     job = session.get(Job, job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
-    eta_text = format_eta(estimate_remaining_seconds(job))
-    return templates.TemplateResponse(request, "partials/job_status.html", {"job": job, "eta_text": eta_text})
+    return templates.TemplateResponse(request, "partials/job_status_poll.html", {"job": job})
 
 
 @router.get("/jobs/{job_id}/download/{size}")

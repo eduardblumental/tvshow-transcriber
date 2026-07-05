@@ -5,7 +5,6 @@ from sqlalchemy.orm import Session
 from app.db import get_session
 from app.models import Job
 from app.schemas import LANGUAGES
-from app.services.progress import estimate_remaining_seconds, format_eta
 from app.templating import templates
 
 router = APIRouter()
@@ -21,5 +20,4 @@ def job_page(request: Request, job_id: str, session: Session = Depends(get_sessi
     job = session.get(Job, job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
-    eta_text = format_eta(estimate_remaining_seconds(job))
-    return templates.TemplateResponse(request, "job.html", {"job": job, "eta_text": eta_text})
+    return templates.TemplateResponse(request, "job.html", {"job": job})
