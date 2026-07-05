@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html dir="{{ direction }}">
 <head>
 <meta charset="utf-8">
 <style>
@@ -8,56 +8,59 @@
         margin: 2.2cm 2cm;
         @top-center {
             content: "{{ title }}";
-            font-size: 9pt;
+            font-size: {{ sizes.running }};
             color: #666;
         }
-        @bottom-right {
+        @{{ page_number_box }} {
             content: counter(page) " / " counter(pages);
-            font-size: 9pt;
+            font-size: {{ sizes.running }};
             color: #666;
         }
     }
 
     body {
         font-family: "Noto Sans", sans-serif;
-        font-size: 11pt;
+        font-size: {{ sizes.body }};
         color: #1a1a1a;
+        direction: {{ direction }};
     }
 
     .header {
         margin-bottom: 1.2cm;
+        text-align: {{ text_align }};
     }
 
     .header h1 {
-        font-size: 18pt;
+        font-size: {{ sizes.title }};
         margin: 0 0 0.2cm 0;
     }
 
     .header .meta {
-        font-size: 10pt;
+        font-size: {{ sizes.meta }};
         color: #555;
     }
 
     .pair {
         margin-bottom: 0.5cm;
         page-break-inside: avoid;
+        text-align: {{ text_align }};
     }
 
     .timestamp {
-        font-size: 8.5pt;
+        font-size: {{ sizes.timestamp }};
         color: #888;
         margin-bottom: 0.1cm;
     }
 
     .source-text {
         font-family: "{{ source_font }}", sans-serif;
-        font-size: 11pt;
+        font-size: {{ sizes.body }};
         margin: 0 0 0.15cm 0;
     }
 
     .translated-text {
         font-family: "{{ target_font }}", sans-serif;
-        font-size: 11pt;
+        font-size: {{ sizes.body }};
         color: #333;
         margin: 0;
     }

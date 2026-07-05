@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, String, Text
+from sqlalchemy import DateTime, Integer, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -20,8 +20,10 @@ class Job(Base):
     youtube_url: Mapped[str] = mapped_column(Text, nullable=False)
     source_language: Mapped[str] = mapped_column(String, nullable=False)
     target_language: Mapped[str] = mapped_column(String, nullable=False)
+    font_size: Mapped[str] = mapped_column(String, nullable=False, default="small")
     status: Mapped[str] = mapped_column(String, nullable=False, default="queued")
     progress_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    progress_percent: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     video_title: Mapped[str | None] = mapped_column(Text, nullable=True)
     pdf_path: Mapped[str | None] = mapped_column(Text, nullable=True)

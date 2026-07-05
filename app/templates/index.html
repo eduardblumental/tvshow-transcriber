@@ -34,6 +34,19 @@
             </div>
         </div>
 
+        <div class="field">
+            <label>PDF font size</label>
+            <div class="font-size-options">
+                {% for opt in font_sizes %}
+                <label class="font-size-option">
+                    <input type="radio" name="font_size" value="{{ opt.code }}" {% if opt.code == "small" %}checked{% endif %}>
+                    <span class="option-name">{{ opt.name }}</span>
+                    <span class="option-desc">{{ opt.description }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
         <div id="form-error" class="form-error"></div>
 
         <button type="submit">Transcribe &amp; Translate</button>

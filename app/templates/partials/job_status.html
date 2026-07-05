@@ -1,8 +1,11 @@
 {% if job.status not in ["done", "failed"] %}
 <div id="job-status" class="status-box status-progress" hx-get="/jobs/{{ job.id }}/status" hx-trigger="load, every 2s" hx-swap="outerHTML">
-    <div class="spinner"></div>
     <p class="status-label">{{ job.status | title }}</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ job.progress_percent }}%"></div>
+    </div>
     <p class="status-message">{{ job.progress_message or "Working..." }}</p>
+    <p class="status-eta">{{ eta_text or "Estimating time left..." }}</p>
 </div>
 {% elif job.status == "done" %}
 <div id="job-status" class="status-box status-done">
